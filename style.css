@@ -416,3 +416,28 @@ body::before {
   .historical-table td:nth-child(4)::before { content: "Mga Pangunahing Tauhan"; }
   .historical-table td:nth-child(5)::before { content: "Batayang Sanggunian"; }
 }
+
+/* Mobile performance tuning: retain the paper aesthetic while reducing costly effects. */
+@media (max-width: 760px), (pointer: coarse) {
+  html { scroll-behavior: auto !important; }
+  body { -webkit-overflow-scrolling: touch; }
+  /* Avoid continuously repainting large photographic layers on phones. */
+  .media-stage img { animation: none !important; }
+  .dust, .dust-layer, .paper-dust { animation: none !important; }
+  /* Simpler page movement avoids expensive 3D transforms on mobile GPUs. */
+  main.newspaper .gz-page, main.newspaper .gz-page.past, main.newspaper .gz-page.on {
+    transition: transform .28s ease, opacity .22s ease, visibility 0s !important;
+    transform: translateX(0) !important;
+    backface-visibility: hidden;
+  }
+  main.newspaper .gz-page:not(.on) { opacity: 0; }
+  main.newspaper .gz-page.on { opacity: 1; }
+  .gz-slide, .gz-slide.on {
+    transition: opacity .22s ease, transform .22s ease, visibility 0s !important;
+  }
+  /* Keep texture gradients, but remove costly SVG noise and large shadows from overlays. */
+  .gz-tx-half, .gz-tx-seal { filter: none !important; }
+  .gz-tx-sheet { background-image: radial-gradient(ellipse at 50% 44%, rgba(255,244,214,.45), transparent 62%) !important; box-shadow: none !important; }
+  .gz-tx-fx { background: radial-gradient(ellipse at center, transparent 42%, rgba(20,4,2,.35) 100%) !important; }
+  .gz-drawer { box-shadow: 4px 0 14px rgba(0,0,0,.35) !important; }
+}
