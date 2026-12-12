@@ -12,6 +12,7 @@
   var doc = document, root = doc.documentElement;
   var CAN = typeof Element !== "undefined" && !!Element.prototype.animate;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var mobile = !!(window.matchMedia && matchMedia("(max-width: 760px), (pointer: coarse)").matches);
   var KEY = "gzTx", busy = false, bypass = false, wheelLock = false;
   var ORDER = ["home", "kronolohiya", "salaysay", "lokasyon", "hatol", "sanggunian"];
   var LABELS = { home: "Panimulang Pahina", kronolohiya: "Kronolohiya", salaysay: "Mga Salaysay", lokasyon: "Lokasyon", hatol: "Hatol", sanggunian: "Mga Sanggunian" };
@@ -133,7 +134,7 @@
   /* ---------------------------------------------------------------- PAGPUNIT NG SEDULA */
   function tearClose(ov, o) {
     var L = q(ov, ".L"), R = q(ov, ".R"), mid = q(ov, ".gz-tx-mid"), inner = ov.classList.contains("gz-tx--inner");
-    var dur = inner ? 320 : 500, rot = inner ? 3 : 5, ease = "cubic-bezier(.72,0,.18,1)", dl = o.dir < 0 ? 0 : 50, dr = o.dir < 0 ? 50 : 0;
+    var dur = inner ? (mobile ? 210 : 320) : (mobile ? 300 : 500), rot = inner ? 3 : 5, ease = "cubic-bezier(.72,0,.18,1)", dl = o.dir < 0 ? 0 : 50, dr = o.dir < 0 ? 50 : 0;
     var fl = "translateX(-104%) rotate(-" + rot + "deg)", fr = "translateX(104%) rotate(" + rot + "deg)";
     L.style.transform = fl; R.style.transform = fr; mid.style.opacity = 0;
     anim(mid, [{ opacity: 0, transform: "scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: dur * .6, easing: "ease-out", fill: "forwards" });
@@ -145,19 +146,19 @@
     });
   }
   function shards(ov, seed, inner) {
-    var box = q(ov, ".gz-tx-shards"), r = rng(seed + 7), n = inner ? 6 : 10, W = ov.clientWidth, H = ov.clientHeight, i, s, side, size, y;
+    var box = q(ov, ".gz-tx-shards"), r = rng(seed + 7), n = mobile ? (inner ? 2 : 3) : (inner ? 6 : 10), W = ov.clientWidth, H = ov.clientHeight, i, s, side, size, y;
     for (i = 0; i < n; i++) {
       s = doc.createElement("i"); side = r() < .5 ? -1 : 1; size = 6 + r() * (inner ? 14 : 22); y = 8 + r() * 84;
       s.style.cssText = "left:" + (50 + side * .6) + "%;top:" + y + "%;width:" + size + "px;height:" + size * (.6 + r() * .8) + "px;background:" + (r() < .5 ? "#f6ecd2" : "#d9c49f") +
         ";clip-path:polygon(0 0," + "100% " + (r() * 60).toFixed(0) + "%," + (30 + r() * 50).toFixed(0) + "% 100%)";
       box.appendChild(s);
       s.animate([{ transform: "translate(0,0) rotate(0deg)", opacity: 1 }, { transform: "translate(" + side * (60 + r() * W * .28) + "px," + (30 + r() * H * .35) + "px) rotate(" + ((r() - .5) * 540).toFixed(0) + "deg)", opacity: 0 }],
-        { duration: 450 + r() * 250, delay: 80 + r() * 100, easing: "cubic-bezier(.2,.6,.4,1)", fill: "both" });
+        { duration: (mobile ? 260 : 450) + r() * (mobile ? 80 : 250), delay: (mobile ? 20 : 80) + r() * (mobile ? 30 : 100), easing: "cubic-bezier(.2,.6,.4,1)", fill: "both" });
     }
   }
   function tearOpen(ov, o) {
     var L = q(ov, ".L"), R = q(ov, ".R"), mid = q(ov, ".gz-tx-mid"), inner = ov.classList.contains("gz-tx--inner");
-    var dur = inner ? 500 : 720, rot = inner ? 3.5 : 7, off = inner ? 108 : 112, dl = 120 + (o.dir < 0 ? 0 : 45), dr = 120 + (o.dir < 0 ? 45 : 0);
+    var dur = inner ? (mobile ? 300 : 500) : (mobile ? 430 : 720), rot = inner ? 3.5 : 7, off = inner ? 108 : 112, dl = 120 + (o.dir < 0 ? 0 : 45), dr = 120 + (o.dir < 0 ? 45 : 0);
     ov.classList.add("is-open");
     anim(mid, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(1.06)" }], { duration: 240, easing: "ease-in", fill: "forwards" });
     function kf(sign) {
