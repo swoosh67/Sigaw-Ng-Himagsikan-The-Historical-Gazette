@@ -1,1 +1,0 @@
-# Sigaw-Ng-Himagsikan-The-Historical-Gazette
